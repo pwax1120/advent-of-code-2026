@@ -12,3 +12,25 @@ I used a standard parsing setup to open the file, clean the line, and then add t
 ### Part 2 Approach
 
 The only difference from Part 1 was to write the wrapper function **nSmallest**, and then use it instead to solve the problem. 
+
+## Day 2
+
+### [Problem Description](https://adventofcode.com/2026/day/2)
+### Part 1 Approach
+
+To solve this problem I treated each instance of "roygbv" as it's own subsequence of the string. I assigned each waypoint, with a standard value describing how far it was from it's subsequences start. Then I considered three cases:
+
+- Case 1: The current waypoint is the same as the desired next waypoint
+- Case 2: The current waypoint comes before the desired waypoint in the pattern
+- Case 3: The current waypoint comes after the desired waypoint in the pattern
+
+To handle each of these cases I wrote the **simulate** function that treats each differently:
+
+- Case 1: *curState* stays the same, the distance increments by 6, and the loop continues
+- Case 2: the distance is incremented by the distance between the two waypoints, and *curState* is set equal to the desired waypoint
+- Case 3: the distance is incremented by the distance between *curState* and the end of the loop. The case is then treated like case 2, but with *curState* as "r".
+
+The simulate function outputs the distance that is travelled. 
+### Part 2 Approach
+
+We start on a red waypoint, so the red's should go first, then the next furthest jump is from red to violet, following this pattern the order should go: r->v->b->g->y->o. Then once the order has been established, I took the count of the input, and setup a custom list with the correct count lengths for each waypoint and the correct transitions. Once this custom list was created I ran it through the same simulation function from part 1 to get the output. 
