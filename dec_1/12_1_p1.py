@@ -7,21 +7,21 @@ def countFrequencies(inputList):
 
     for input in inputList:
         if input in counter:
-            counter[input] -= 1
+            counter[input] += 1
         else:
-            counter[input] = - 1
+            counter[input] = 1
 
     return counter
 
 def nLargest(n, input):
 
-    nLargestValues = heapq.nsmallest(n, input, key=input.get)
+    nLargestValues = heapq.nlargest(n, input, key=input.get)
 
     return nLargestValues
 
 def nSmallest(n, input):
 
-    nSmallestValues = heapq.nlargest(n, input, key=input.get)
+    nSmallestValues = heapq.nsmallest(n, input, key=input.get)
 
     return nSmallestValues
 
