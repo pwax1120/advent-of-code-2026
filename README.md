@@ -1,5 +1,6 @@
 # Advent of Code 2026
 
+![Advent of Code Progress!](graphics/progress.svg)
 
 ## Day 1
 
