@@ -1,0 +1,32 @@
+name: Update AoC progress badge
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "graphics/make_badges.py"   # only run when the script (your STARS list) changes
+  workflow_dispatch:                # manual "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build SVG
+        run: python graphics/make_badges.py -o graphics/progress.svg
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add graphics/progress.svg
+          git diff --cached --quiet || git commit -m "Update AoC progress badge"
+          git push
