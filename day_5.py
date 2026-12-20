@@ -1,30 +1,22 @@
 import math
+from functools import partial
 
 #functions
-def fiveKey(displayString):
+
+def keyPress(key, displayString):
     if displayString == "0":
-        return "5"
-    return displayString + "5"
+        return key
+    return displayString + key
 
-def threeKey(displayString):
-    if displayString == "0":
-        return "3"
-    return displayString + "3"
+def multiply(key, displayString):
+    return str(int(displayString) * int(key))
 
-def multiSix(displayString):
-    return str(int(displayString) * 6)
 
-def multiSeven(displayString):
-    return str(int(displayString) * 6)
+def divide(key, displayString):
+    return str(math.floor(int(displayString) / int(key)))
 
-def divideThree(displayString):
-    return str(math.floor(int(displayString) / 3))
-
-def replaceOneNine(displayString):
-    return displayString.replace("1", "9")
-
-def replaceZeroNine(displayString):
-    return displayString.replace("0", "9")
+def replace(keyOut, keyIn, displayString):
+    return displayString.replace(keyOut, keyIn)
 
 def octal(displayString):
     return str(format(int(displayString), "o"))
@@ -35,7 +27,19 @@ def backspace(displayString):
     else:
         return displayString[:-1]
 
-validMoves = [fiveKey, threeKey, multiSix, multiSeven, divideThree, replaceOneNine, replaceZeroNine, octal, backspace]
+# partial() locks in the question-specific key values now; dfs supplies displayString later.
+# Keys are strings because the functions concatenate / str.replace with them.
+validMoves = [
+    partial(keyPress, key="5"),
+    partial(multiply, key="6"),
+    partial(replace, keyOut="1", keyIn="9"),
+    partial(divide, key="3"),
+    partial(keyPress, key="3"),
+    partial(multiply, key="7"),
+    partial(replace, keyOut="0", keyIn="9"),
+    octal,
+    backspace,
+]
 numbers = []
 def dfs(displayString, depth):
     print(f"{displayString}, {depth}")
@@ -44,12 +48,11 @@ def dfs(displayString, depth):
         return
     else:
         for functions in validMoves:
-            dfs(functions(displayString), depth + 1)
+            dfs(functions(displayString=displayString), depth + 1)
 
 dfs("0", 0) 
-#print(numbers)
-#print(set(numbers))
-#print(sum(set(numbers)))
+print(set(numbers))
+print(sum(set(numbers)))
 
 
 
