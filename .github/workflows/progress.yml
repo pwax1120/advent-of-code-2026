@@ -3,8 +3,8 @@ name: Update AoC progress badge
 on:
   push:
     branches: [main]
-    paths:
-      - "graphics/make_badges.py"   # only run when the script (your STARS list) changes
+    #paths:
+      #- "graphics/make_badges.py"   # only run when the script (your STARS list) changes
   workflow_dispatch:                # manual "Run workflow" button in the Actions tab
 
 permissions:
